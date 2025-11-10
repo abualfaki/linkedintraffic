@@ -1,0 +1,27 @@
+/**
+ * This file is used to define the database schema for the Prisma ORM.
+ * It contains the database connection details and the models for the linkedin-attribution-platform.
+ */
+
+// Database Connection Details - Our provider is Neon
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// generator - User Javascript (or TypeScript) version of the Prisma Client
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Post {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  title     String
+  content   String?
+  authorId  String?
+  author    User?    @relation(fields: [authorId], references: [id])
+}
+
+}
